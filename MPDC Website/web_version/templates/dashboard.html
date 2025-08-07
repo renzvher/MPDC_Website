@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MPDC Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .nav-link {
+            color: white !important;
+        }
+        .header-bg {
+            background: linear-gradient(to right, #0d6efd, #0a58ca);
+        }
+        .banner {
+            background-image: url('/static/banner.jpg'); /* Replace with LGU photo */
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            position: relative;
+        }
+        .search-box {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+        }
+        .card-links img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg header-bg shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="#">MPDC Dilasag</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Zoning</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Land Titles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <div class="banner text-white">
+        <div class="search-box">
+            <form class="d-flex">
+                <input class="form-control form-control-lg me-2" type="search" placeholder="Search land titles..." aria-label="Search">
+                <button class="btn btn-warning btn-lg" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h2 class="mb-4">Explore MPDC Records</h2>
+        <div class="row card-links">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+					<img src="{{ url_for('static', filename='land-title.jpg') }}" alt="Land Titles" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Land Titles</h5>
+						<a href="{{ url_for('land_titles') }}" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+					<img src="{{ url_for('static', filename='zoning.jpg') }}" alt="Zoning" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Zoning Records</h5>
+						<a href="{{ url_for('zoning') }}" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                   <img src="{{ url_for('static', filename='development-fund.jpg') }}" alt="20% Development Fund" class="card-img-top">
+                   <div class="card-body text-center">
+                       <h5 class="card-title">20% Development Fund</h5>
+                       <a href="https://docs.google.com/spreadsheets/d/1pTWpx9GfznZflKNf3zTdpsRXz2DG4ZuGlEh9vlhEeSs/edit?gid=0#gid=0" target="_blank" class="btn btn-success">
+    View 20% Development Fund
+</a>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        &copy; 2025 Municipal Planning & Development Coordinator - Dilasag
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
